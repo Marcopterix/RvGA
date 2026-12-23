@@ -12,7 +12,7 @@ This pipeline works well with complete rabies virus (RABV) sequences, so it is i
 To clone the repository, run the following command:
 
 ```
- git clone https://github.com/Marcopterix/Rabies_virus_Gene_Annotator
+ git clone https://github.com/Marcopterix/RvGA
 ```
 
 Once you have cloned the repository, navigate to the ***Rabies_virus_Gene_Annotator/bin*** directory and grant the scripts execute permission:
