@@ -1,6 +1,6 @@
 # Rabies virus Gene Annotator (RvGA)
 
-A Bash script for annotating and retrieving the 5 individual genes of the rabies virus in nucleotides and amino acids.
+Rabies Virus Gene Annotator (RvGA) is a bioinformatics workflow written in Bash designed to annotate and obtaining the nucleotide and amino acid sequences of the 5 genes of the rabies virus (RABV).
 
 
 # Important:
