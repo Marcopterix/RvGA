@@ -66,8 +66,9 @@ if [[ -z ${dirout} ]]; then
     exit 1
 fi
 
-
-###
+#--------
+# END
+#--------
 
 cd ${dirout}
 
@@ -87,16 +88,14 @@ for a in ${dirfa}/*.f*; do
     ID=$(basename ${a} | cut -d '.' -f '1')
 
 #--------------------------
-# Identificación del gen N
-#--------------------------
 
 case ${gen} in N)
         if [[ ${gen} == ${prot} ]]; then
 
         if [[ ${IDi} == ${ID} ]]; then
 
-echo -e "Comparando ID: ${IDi} ${ID}"
-echo -e "Comparando gen: ${gen} ${prot}"
+echo -e "Comparing ID: ${IDi} ${ID}"
+echo -e "Comparing gene: ${gen} ${prot}"
 
 samtools faidx ${a} ${contig}:${inic}-${fin} > ${dirout}/${ID}_${prot}_tmp.fa
 
@@ -109,16 +108,14 @@ fi
 ;;
 
 #--------------------------
-# Identificación del gen P
-#--------------------------
 
                P)
         if [[ ${gen} == ${prot} ]]; then
 
         if [[ ${IDi} == ${ID} ]]; then
 
-echo -e "Comparando ID: ${IDi} ${ID}"
-echo -e "Comparando gen: ${gen} ${prot}"
+echo -e "Comparing ID: ${IDi} ${ID}"
+echo -e "Comparing gene: ${gen} ${prot}"
 
 samtools faidx ${a} ${contig}:${inic}-${fin} > ${dirout}/${ID}_${prot}_tmp.fa
 
@@ -131,16 +128,14 @@ fi
 ;;
 
 #--------------------------
-# Identificación del gen M
-#--------------------------
 
                M)
         if [[ ${gen} == ${prot} ]]; then
 
         if [[ ${IDi} == ${ID} ]]; then
 
-echo -e "Comparando ID: ${IDi} ${ID}"
-echo -e "Comparando gen: ${gen} ${prot}"
+echo -e "Comparing ID: ${IDi} ${ID}"
+echo -e "Comparing gene: ${gen} ${prot}"
 
 samtools faidx ${a} ${contig}:${inic}-${fin} > ${dirout}/${ID}_${prot}_tmp.fa
 
@@ -153,16 +148,14 @@ fi
 ;;
 
 #--------------------------
-# Identificación del gen G
-#--------------------------
 
                G)
         if [[ ${gen} == ${prot} ]]; then
 
         if [[ ${IDi} == ${ID} ]]; then
 
-echo -e "Comparando ID: ${IDi} ${ID}"
-echo -e "Comparando gen: ${gen} ${prot}"
+echo -e "Comparing ID: ${IDi} ${ID}"
+echo -e "Comparing gene: ${gen} ${prot}"
 
 samtools faidx ${a} ${contig}:${inic}-${fin} > ${dirout}/${ID}_${prot}_tmp.fa
 
@@ -175,16 +168,14 @@ fi
 ;;
 
 #--------------------------
-# Identificación del gen L
-#--------------------------
 
                L)
         if [[ ${gen} == ${prot} ]]; then
 
         if [[ ${IDi} == ${ID} ]]; then
 
-echo -e "Comparando ID: ${IDi} ${ID}"
-echo -e "Comparando gen: ${gen} ${prot}"
+echo -e "Comparing ID: ${IDi} ${ID}"
+echo -e "Comparing gene: ${gen} ${prot}"
 
 samtools faidx ${a} ${contig}:${inic}-${fin} > ${dirout}/${ID}_${prot}_tmp.fa
 
