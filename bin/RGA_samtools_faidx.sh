@@ -79,8 +79,8 @@ for i in *info.tsv; do
     IDi=$(basename ${i} | cut -d '_' -f '1')
     prot=$(basename ${i} | cut -d '_' -f '2')
     contig=$(awk '{print $1}' ${i})
-    inic=$(awk '{print $5}' ${i})
-    fin=$(awk '{print $6}' ${i})
+    inic=$(awk '{print $7}' ${i})
+    fin=$(awk '{print $8}' ${i})
 
 for a in ${dirfa}/*.f*; do
     [[ $a == *.f*.* ]] && continue

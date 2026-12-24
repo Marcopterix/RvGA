@@ -109,14 +109,14 @@ blastx -query ${assembly} \
        -max_target_seqs 1 -max_hsps 1 \
 	   -num_threads 5 \
        -out ${dirout}/${ID}_N_blastx.tsv \
-       -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend evalue bitscore qseq'
+       -outfmt '6 qseqid sseqid pident qcovs length mismatch qstart qend evalue bitscore qseq'
 
 #Extraer proteina en formato FASTA
 awk '{print ">"$1"_N""\n"$11}' ${dirout}/${ID}_N_blastx.tsv \
 > ${dirout}/${ID}_N_prot.fna
 
 #Extraer información del alineamiento
-awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""N"}' ${dirout}/${ID}_N_blastx.tsv \
+awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$5"\t"$6"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""N"}' ${dirout}/${ID}_N_blastx.tsv \
 > ${dirout}/${ID}_N_info.tsv
 
 done
@@ -137,14 +137,14 @@ blastx -query ${assembly} \
        -max_target_seqs 1 -max_hsps 1 \
 	   -num_threads 5 \
        -out ${dirout}/${ID}_P_blastx.tsv \
-       -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend evalue bitscore qseq'
+       -outfmt '6 qseqid sseqid pident qcovs length mismatch qstart qend evalue bitscore qseq'
 
 #Extraer proteina en formato FASTA
 awk '{print ">"$1"_P""\n"$11}' ${dirout}/${ID}_P_blastx.tsv \
 > ${dirout}/${ID}_P_prot.fna
 
 #Extraer información del alineamiento
-awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""P"}' ${dirout}/${ID}_P_blastx.tsv \
+awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$5"\t"$6"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""P"}' ${dirout}/${ID}_P_blastx.tsv \
 > ${dirout}/${ID}_P_info.tsv
 
 done
@@ -165,14 +165,14 @@ blastx -query ${assembly} \
        -max_target_seqs 1 -max_hsps 1 \
 	   -num_threads 5 \
        -out ${dirout}/${ID}_M_blastx.tsv \
-       -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend evalue bitscore qseq'
+       -outfmt '6 qseqid sseqid pident qcovs length mismatch qstart qend evalue bitscore qseq'
 
 #Extraer proteina en formato FASTA
 awk '{print ">"$1"_M""\n"$11}' ${dirout}/${ID}_M_blastx.tsv \
 > ${dirout}/${ID}_M_prot.fna
 
 #Extraer información del alineamiento
-awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""M"}' ${dirout}/${ID}_M_blastx.tsv \
+awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$5"\t"$6"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""M"}' ${dirout}/${ID}_M_blastx.tsv \
 > ${dirout}/${ID}_M_info.tsv
 
 done
@@ -193,14 +193,14 @@ blastx -query ${assembly} \
        -max_target_seqs 1 -max_hsps 1 \
 	   -num_threads 5 \
        -out ${dirout}/${ID}_G_blastx.tsv \
-       -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend evalue bitscore qseq'
+       -outfmt '6 qseqid sseqid pident qcovs length mismatch qstart qend evalue bitscore qseq'
 
 #Extraer proteina en formato FASTA
 awk '{print ">"$1"_G""\n"$11}' ${dirout}/${ID}_G_blastx.tsv \
 > ${dirout}/${ID}_G_prot.fna
 
 #Extraer información del alineamiento
-awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""G"}' ${dirout}/${ID}_G_blastx.tsv \
+awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$5"\t"$6"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""G"}' ${dirout}/${ID}_G_blastx.tsv \
 > ${dirout}/${ID}_G_info.tsv
 
 done
@@ -221,14 +221,14 @@ blastx -query ${assembly} \
        -max_target_seqs 1 -max_hsps 1 \
 	   -num_threads 5 \
        -out ${dirout}/${ID}_L_blastx.tsv \
-       -outfmt '6 qseqid sseqid pident length mismatch gapopen qstart qend evalue bitscore qseq'
+       -outfmt '6 qseqid sseqid pident qcovs length mismatch qstart qend evalue bitscore qseq'
 
 #Extraer proteina en formato FASTA
 awk '{print ">"$1"_L""\n"$11}' ${dirout}/${ID}_L_blastx.tsv \
 > ${dirout}/${ID}_L_prot.fna
 
 #Extraer información del alineamiento
-awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""L"}' ${dirout}/${ID}_L_blastx.tsv \
+awk '{print $1"\t"$2"\t"$3"\t"$4"\t"$5"\t"$6"\t"$7"\t"($8+3)"\t"$9"\t"$10"\t""L"}' ${dirout}/${ID}_L_blastx.tsv \
 > ${dirout}/${ID}_L_info.tsv
 
 done
@@ -260,38 +260,40 @@ continue
 #Concatenar los archivos de información del alineamiento en uno solo por ID
 cat ${n} ${p} ${m} ${g} ${l} > ${dirout}/${IDn}_info_align.tsv
 
-sed -i '1i ID\tReferencia\tIdentidad\tAling_long\tInicio\tFin\te-value\tbitscore\tGen' ${dirout}/${IDn}_info_align.tsv
+sed -i '1i ID\tReference\t%Identity\t%Coverage\tAling_long\tMismatch\tStart\tEnd\te-value\tbitscore\tGene' ${dirout}/${IDn}_info_align.tsv
 
 	fi
 
 done
+
+find ${dirout} -type f -size 0 -exec rm -f {} \;
 
 #----------------------------------------
 # Concatenar archivos .fna de proteinas
 #----------------------------------------
 
-for n in *_N_prot.fna; do
-    IDn=$(basename ${n} | cut -d '_' -f '1')
-    p=${n/_N_/_P_}
-    IDp=$(basename ${p} | cut -d '_' -f '1')
-    m=${n/_N_/_M_}
-    IDm=$(basename ${m} | cut -d '_' -f '1')
-    g=${n/_N_/_G_}
-    IDg=$(basename ${g} | cut -d '_' -f '1')
-    l=${n/_N_/_L_}
-    IDl=$(basename ${l} | cut -d '_' -f '1')
+#for n in *_N_prot.fna; do
+ #   IDn=$(basename ${n} | cut -d '_' -f '1')
+  #  p=${n/_N_/_P_}
+   # IDp=$(basename ${p} | cut -d '_' -f '1')
+    #m=${n/_N_/_M_}
+    #IDm=$(basename ${m} | cut -d '_' -f '1')
+    #g=${n/_N_/_G_}
+   # IDg=$(basename ${g} | cut -d '_' -f '1')
+    #l=${n/_N_/_L_}
+    #IDl=$(basename ${l} | cut -d '_' -f '1')
 
- if [[ ${IDn} != ${IDp} && ${IDm} && ${IDg} && ${IDl} ]]; then
-continue
-        else
+ #if [[ ${IDn} != ${IDp} && ${IDm} && ${IDg} && ${IDl} ]]; then
+#continue
+ #       else
 
 #Concatenar los archivos de archivos fasta en uno solo por ID
-cat ${n} ${p} ${m} ${g} ${l} > ${dirout}/${IDn}_prot_RABV.fna
+#cat ${n} ${p} ${m} ${g} ${l} > ${dirout}/${IDn}_prot_RABV.fna
 
-	fi
-done
+#	fi
+#done
 
-rm *_prot.fna
+#rm *_prot.fna
 
 
 echo -e "\033[5;32m######################################################################\033[0m"
